@@ -1,6 +1,6 @@
 Name:           ansible-packaging
 Version:        1
-Release:        9.1%{?dist}
+Release:        9.1.1%{?dist}
 Summary:        RPM packaging macros and generators for Ansible collections
 
 License:        GPL-3.0-or-later
@@ -26,6 +26,7 @@ Requires:       ansible-srpm-macros = %{version}-%{release}
 %if ! (0%{?rhel} >= 8)
 Conflicts:      ansible-core < 2.12.1-3
 %endif
+Conflicts:      ansible-macros
 Conflicts:      ansible < 2.9.27-3
 
 BuildArch:      noarch
@@ -149,6 +150,9 @@ echo "Ensure macro prefers the collection namespace and name passed as an argume
 
 
 %changelog
+* Wed Mar 08 2023 Alfredo Moralejo <amoralej@redhat.com> - 1.9.1.1
+- Conflicts with ansible-macros for RDO
+
 * Wed Jan 18 2023 Fedora Release Engineering <releng@fedoraproject.org> - 1-9.1
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
 
